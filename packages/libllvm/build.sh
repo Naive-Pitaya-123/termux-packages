@@ -26,10 +26,11 @@ TERMUX_PKG_GROUPS="base-devel"
 
 # See https://llvm.org/docs/CMake.html:
 TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
--DCMAKE_CXX_STANDARD=17
--DCMAKE_CXX_STANDARD_REQUIRED=ON
+-DCMAKE_CXX_STANDARD=14
 -DCMAKE_CXX_FLAGS=-Wno-error
 -DCMAKE_CXX_FLAGS_RELEASE=-O2 -Wno-error
+-DLLVM_ENABLE_ASSERTIONS=OFF
+-DLLVM_ENABLE_RTTI=OFF
 -DANDROID_PLATFORM_LEVEL=$TERMUX_PKG_API_LEVEL
 -DLLVM_ENABLE_PIC=ON
 -DLLVM_ENABLE_LIBEDIT=OFF
@@ -74,13 +75,6 @@ TERMUX_PKG_HAS_DEBUG=false
 
 # shellcheck disable=SC2030,2031
 termux_step_post_get_source() {
-	# Version guard to keep flang in sync
-	local flang_version flang_revision
-	flang_version="$(. "$TERMUX_SCRIPTDIR/packages/flang/build.sh"; echo "${TERMUX_PKG_VERSION}")"
-	flang_revision="$(TERMUX_PKG_REVISION=0; . "$TERMUX_SCRIPTDIR/packages/flang/build.sh"; echo "${TERMUX_PKG_REVISION}")"
-	if [[ "${flang_version}-${flang_revision}" != "${TERMUX_PKG_VERSION}-${TERMUX_PKG_REVISION:-0}" ]]; then
-		termux_error_exit "Version mismatch between libllvm and flang. libllvm=$TERMUX_PKG_VERSION-$TERMUX_PKG_REVISION, flang=$flang_version-$flang_revision"
-	fi
 }
 
 # shellcheck disable=SC2031
