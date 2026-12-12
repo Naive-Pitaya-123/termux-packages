@@ -75,6 +75,7 @@ TERMUX_PKG_HAS_DEBUG=false
 
 # shellcheck disable=SC2030,2031
 termux_step_post_get_source() {
+# 魔了
 }
 
 # shellcheck disable=SC2031
