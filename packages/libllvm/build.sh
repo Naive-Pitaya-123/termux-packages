@@ -74,9 +74,9 @@ TERMUX_PKG_HAS_DEBUG=false
 # common.min.50.ompt.optional should be common.deb.50.ompt.optional when doing debug build
 
 # shellcheck disable=SC2030,2031
-termux_step_post_get_source() {
+# termux_step_post_get_source() {
 # 魔了
-}
+# }
 
 # shellcheck disable=SC2031
 termux_step_host_build() {
