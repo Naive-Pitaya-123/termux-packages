@@ -5,8 +5,8 @@ TERMUX_PKG_LICENSE_FILE="llvm/LICENSE.TXT"
 TERMUX_PKG_MAINTAINER="@finagolfin"
 # Keep flang version and revision in sync when updating (enforced by check in termux_step_pre_configure).
 TERMUX_PKG_VERSION="18.1.8"
-TERMUX_PKG_REVISION=3
-TERMUX_PKG_SHA256=TERMUX_PKG_SHA256=0b7c04a5f4a2fa2b3a3ee1b44b5c239834b4e0a75de922951adce8cb0dcf4e8b
+TERMUX_PKG_REVISION=0
+TERMUX_PKG_SHA256=0b7c04a5f4a2fa2b3a3ee1b44b5c239834b4e0a75de922951adce8cb0dcf4e8b
 TERMUX_PKG_AUTO_UPDATE=false
 TERMUX_PKG_SRCURL="https://github.com/llvm/llvm-project/releases/download/llvmorg-${TERMUX_PKG_VERSION}/llvm-project-${TERMUX_PKG_VERSION}.src.tar.xz"
 TERMUX_PKG_HOSTBUILD=true
